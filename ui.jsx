@@ -313,12 +313,8 @@ const Icon = ({ name, size = 18, className = '' }) => {
     case 'x': return (<svg {...props}><path d="M6 6l12 12M18 6 6 18" /></svg>);
     case 'menu': return (<svg {...props}><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
     case 'external': return (<svg {...props}><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" /></svg>);
-    case 'spark': return (<svg {...props}><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" /></svg>);
     case 'leaf': return (<svg {...props}><path d="M4 20c8 0 16-4 16-16 0 0-12 0-14 8a4 4 0 0 0-2 8Z"/><path d="M4 20l8-8"/></svg>);
     case 'compass': return (<svg {...props}><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/></svg>);
-    case 'peak': return (<svg {...props}><path d="M3 19h18L14 7l-3 5-2-3-6 10Z"/></svg>);
-    case 'controller': return (<svg {...props}><path d="M6 18a4 4 0 0 1-4-4l1-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3l1 5a4 4 0 0 1-4 4c-1.6 0-2.5-1-3-2H9c-.5 1-1.4 2-3 2Z"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17.5 14h.01"/></svg>);
-    case 'pulse': return (<svg {...props}><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>);
     case 'tool': return (<svg {...props}><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>);
     case 'download': return (<svg {...props}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>);
     default: return null;
