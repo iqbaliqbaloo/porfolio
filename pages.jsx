@@ -89,7 +89,7 @@ function ProjectDetailPage({ slug, onNavigate }) {
   useEffect(() => {
     if (!p) return;
     document.title = `${p.name} — Muhammad Iqbal`;
-    return () => { document.title = 'Muhammad Iqbal — Full Stack Developer'; };
+    return () => { document.title = 'Muhammad Iqbal Full Stack Developer'; };
   }, [p]);
 
   if (!p) return <NotFoundPage onNavigate={onNavigate} />;
