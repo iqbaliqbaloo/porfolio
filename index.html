@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Muhammad Iqbal — Full Stack Developer</title>
+<meta name="description" content="Muhammad Iqbal — Full Stack Developer building real-world systems with React, Node.js & AI integration. BS CS 2026." />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Muhammad Iqbal — Full Stack Developer" />
+<meta property="og:description" content="Full Stack Developer building real-world systems with React, Node.js & AI integration." />
+<meta property="og:image" content="/og-image.png" />
+<meta property="og:url" content="https://muhammadiqbal.dev" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muhammad Iqbal — Full Stack Developer" />
+<meta name="twitter:description" content="Full Stack Developer building real-world systems with React, Node.js & AI integration." />
+<meta name="twitter:image" content="/og-image.png" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d4ff'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0a'/%3E%3Ctext x='50' y='66' font-family='system-ui,sans-serif' font-size='52' font-weight='800' text-anchor='middle' fill='url(%23g)'%3EMI%3C/text%3E%3C/svg%3E" />
+
+<!-- Fonts: Inter (body) + Sora (display) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<!-- Tailwind (Play CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0a0a0a',
+          surface: '#111111',
+          'surface-2': '#161616',
+          border: '#1f1f1f',
+          muted: '#8a8a8a',
+          ink: '#f5f5f5',
+          accent: { cyan: '#00d4ff', violet: '#7c3aed' },
+        },
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          display: ['Sora', 'Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+        boxShadow: {
+          glow: '0 0 0 1px rgba(0,212,255,0.18), 0 20px 60px -20px rgba(124,58,237,0.35)',
+        },
+      }
+    }
+  };
+</script>
+
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface-2: #161616;
+    --border: #1f1f1f;
+    --ink: #f5f5f5;
+    --muted: #8a8a8a;
+    --cyan: #00d4ff;
+    --violet: #7c3aed;
+  }
+
+  html, body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
+  body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; width: 100%; }
+
+  ::selection { background: rgba(0,212,255,0.25); color: #fff; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #1f1f1f; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2a2a2a; }
+
+  /* Reveal-on-scroll (animation 1) */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Gradient text */
+  .grad-text {
+    background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .grad-bg { background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%); }
+  .grad-border {
+    position: relative; isolation: isolate;
+  }
+  .grad-border::before {
+    content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
+    background: linear-gradient(135deg, rgba(0,212,255,.6), rgba(124,58,237,.6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* CTA button hover sheen */
+  .cta-grad {
+    background-image: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    transition: background-position .5s ease, transform .2s ease, box-shadow .3s ease;
+  }
+  .cta-grad:hover { background-position: 100% 0%; box-shadow: 0 14px 40px -12px rgba(0,212,255,.45), 0 14px 40px -12px rgba(124,58,237,.45); }
+
+  /* Hero rotator crossfade (animation 2) */
+  .rot-text { display: inline-block; transition: opacity .35s ease, transform .35s ease; }
+  .rot-text.out { opacity: 0; transform: translateY(8px); }
+  .rot-text.in { opacity: 1; transform: translateY(0); }
+
+  /* Project card hover (animation 3) */
+  .proj-card { transition: transform .35s cubic-bezier(.22,.61,.36,1), border-color .3s ease, box-shadow .35s ease; }
+  .proj-card:hover { transform: translateY(-6px); border-color: rgba(0,212,255,.45); box-shadow: 0 24px 60px -20px rgba(0,212,255,.18), 0 24px 60px -20px rgba(124,58,237,.18); }
+  .proj-overlay { transform: translateY(100%); transition: transform .35s cubic-bezier(.22,.61,.36,1); }
+  .proj-card:hover .proj-overlay { transform: translateY(0); }
+  .proj-img-wrap img, .proj-img-wrap .proj-img { transition: transform .6s ease; }
+  .proj-card:hover .proj-img-wrap img, .proj-card:hover .proj-img-wrap .proj-img { transform: scale(1.06); }
+
+  /* Custom cursor (animation 4) */
+  .cur-dot, .cur-ring {
+    position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+    transform: translate3d(-100px,-100px,0);
+  }
+  .cur-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: linear-gradient(135deg, #00d4ff, #7c3aed);
+    mix-blend-mode: screen;
+    transition: opacity .2s ease, transform .08s linear, width .2s ease, height .2s ease;
+  }
+  .cur-ring {
+    width: 28px; height: 28px; border-radius: 999px;
+    border: 1px solid rgba(245,245,245,0.35);
+    transition: opacity .2s ease, width .25s ease, height .25s ease, border-color .25s ease, transform .15s ease;
+  }
+  .cur-ring.hot { width: 44px; height: 44px; border-color: rgba(0,212,255,0.9); }
+  .cur-dot.hot { width: 0; height: 0; opacity: 0; }
+  body.has-cursor, body.has-cursor * { cursor: none !important; }
+  @media (pointer: coarse) { .cur-dot, .cur-ring { display: none !important; } }
+
+  /* Shimmer (animation 8) */
+  .shimmer {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0f0f0f, #131313);
+  }
+  .shimmer::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+  /* Page transition (animation 10) */
+  .page-fade { opacity: 1; transition: opacity .35s ease, transform .45s ease; }
+  .page-fade.leaving { opacity: 0; transform: translateY(8px); }
+
+  /* Mobile menu */
+  .mm-enter { opacity: 0; }
+  .mm-enter-active { opacity: 1; transition: opacity .25s ease; }
+  .mm-item { transform: translateY(20px); opacity: 0; animation: mmIn .5s cubic-bezier(.22,.61,.36,1) forwards; }
+  @keyframes mmIn { to { transform: none; opacity: 1; } }
+
+  /* Project image placeholder gradients */
+  .pg-green { background: radial-gradient(120% 100% at 0% 0%, #0c4a2a 0%, #052e1a 40%, #021a10 100%); }
+  .pg-blue  { background: radial-gradient(120% 100% at 0% 0%, #0b3b66 0%, #07223d 45%, #03101f 100%); }
+  .pg-teal  { background: radial-gradient(120% 100% at 0% 0%, #0d4a4a 0%, #073535 45%, #021c1c 100%); }
+  .pg-purple{ background: radial-gradient(120% 100% at 0% 0%, #3a195b 0%, #210d3a 45%, #0f0420 100%); }
+  .pg-orange{ background: radial-gradient(120% 100% at 0% 0%, #7a2d10 0%, #4a1707 45%, #1e0903 100%); }
+
+  /* Tooltip */
+  .skill-tip {
+    position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
+    background: #0a0a0a; border: 1px solid #1f1f1f; color: #f5f5f5;
+    padding: 6px 10px; border-radius: 8px; font-size: 11px; white-space: nowrap;
+    pointer-events: none; opacity: 0; transition: opacity .15s ease, transform .15s ease;
+    z-index: 20;
+  }
+  .skill-chip:hover .skill-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Magnetic transition */
+  .magnet { transition: transform .2s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+
+  /* Nav active link underline */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; left: 8px; right: 8px; bottom: -6px; height: 2px; border-radius: 999px;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    transform: scaleX(0); transform-origin: left center; transition: transform .35s cubic-bezier(.22,.61,.36,1);
+  }
+  .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+  /* Subtle grid background */
+  .hero-grid {
+    background-image:
+      radial-gradient(800px 400px at 20% 0%, rgba(0,212,255,0.10), transparent 60%),
+      radial-gradient(700px 400px at 90% 10%, rgba(124,58,237,0.12), transparent 60%),
+      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: auto, auto, 56px 56px, 56px 56px;
+    background-position: center;
+  }
+
+  /* Form */
+  .field {
+    width: 100%; background: #0f0f0f; border: 1px solid #1f1f1f; color: #f5f5f5;
+    border-radius: 8px; padding: 12px 14px; font-size: 14px;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+  }
+  .field:focus { outline: none; border-color: rgba(0,212,255,0.6); box-shadow: 0 0 0 3px rgba(0,212,255,0.12); background: #0c0c0c; }
+  .field.err { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.12); }
+
+  /* Footer back-to-top */
+  .btt {
+    opacity: 0; pointer-events: none; transform: translateY(8px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .btt.show { opacity: 1; pointer-events: auto; transform: none; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .rot-text { transition: none; }
+    .shimmer::after { animation: none; }
+    .proj-card, .proj-img-wrap img, .proj-img-wrap .proj-img, .nav-link::after { transition: none; }
+    .page-fade { transition: none; }
+    .cur-dot, .cur-ring { display: none !important; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Iqbal",
+  "url": "https://muhammadiqbal.dev",
+  "email": "miqbal2226cs@gmail.com",
+  "jobTitle": "Full Stack Developer",
+  "description": "Full Stack Developer building real-world systems with React, Next.js, Node.js and AI integration. BS Computer Science 2026.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+  "sameAs": [
+    "https://github.com/iqbaliqbaloo",
+    "https://www.linkedin.com/in/muhammad-iqbal-865b14415",
+    "https://hashnode.com/@iqbaloo12",
+    "https://leetcode.com/u/iqbaliqbaloo/"
+  ],
+  "knowsAbout": ["React", "Next.js", "React Native", "Node.js", "Express", "MongoDB", "PostgreSQL", "TypeScript", "JavaScript", "Tailwind CSS"]
+}
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body class="bg-bg text-ink antialiased">
+
+<!-- Custom cursor -->
+<div class="cur-ring" id="curRing"></div>
+<div class="cur-dot" id="curDot"></div>
+
+<div id="root"></div>
+
+<script>
+  (async () => {
+    const files = ['ui.jsx', 'sections.jsx', 'pages.jsx', 'app.jsx'];
+    try {
+      for (const f of files) {
+        const res = await fetch(f);
+        if (!res.ok) throw new Error('fetch ' + f + ' failed: ' + res.status);
+        const src = await res.text();
+        const { code } = Babel.transform(src, {
+          presets: [['env', { targets: '> 0.5%, not dead', modules: false }], 'react'],
+          filename: f,
+          sourceMaps: 'inline',
+          sourceFileName: f,
+        });
+        // Inject as inline script so it runs as global code (no eval).
+        // Wrap in an IIFE so each file gets its own lexical scope —
+        // otherwise `const { useEffect } = React` collides across files.
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.textContent = ';(function(){\n' + code + '\n})();\n//# sourceURL=' + f;
+          s.onerror = (e) => reject(new Error('exec error in ' + f));
+          document.body.appendChild(s);
+          resolve();
+        });
+      }
+    } catch (err) {
+      const msg = (err && (err.stack || err.message)) ? (err.stack || err.message) : JSON.stringify(err);
+      console.error('[bootstrap]', msg);
+      document.getElementById('root').innerHTML =
+        '<pre style="color:#ef4444;padding:24px;font-family:monospace;white-space:pre-wrap;">' +
+        msg + '</pre>';
+    }
+  })();
+</script>
+</body>
+</html>
