@@ -233,7 +233,7 @@ function About() {
         <div className="mt-10 grid md:grid-cols-12 gap-8 lg:gap-10">
           <div className="md:col-span-7 space-y-5 text-ink/85 leading-relaxed reveal">
             <p>
-              I'm Muhammad Iqbal — a final-year Computer Science student (BS, graduating 2026) who spent the last two years shipping full products instead of collecting tutorials. My favourite stack is React + TypeScript on the front, Node.js + Express on the back, with MongoDB or Postgres depending on what the problem actually needs.
+              I'm Muhammad Iqbal — a Computer Science student (BS, graduated 2026) who spent the last two years shipping full products instead of collecting tutorials. My favourite stack is React + TypeScript on the front, Node.js + Express on the back, with MongoDB or Postgres depending on what the problem actually needs.
             </p>
             <p>
               The projects on this page are real ones — an eight-tool productivity suite live on Vercel, a farmer marketplace with AI crop grading (my final-year project), and an AI-powered lost &amp; found platform. Each one taught me something the next one needed.
